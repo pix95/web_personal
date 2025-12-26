@@ -1,0 +1,133 @@
+html {  
+    scroll-behavior: smooth;
+    scroll-padding-top: 56px;
+    background: #fff3ae;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+    padding-top: 0;
+    background: #fff3ae;
+    margin: 0;
+    color: white;
+}
+
+#pantallaPrincipal {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #18123e;
+    flex-direction: column;
+    gap: 10rem;
+    padding-top: 70px;
+}
+
+#pantallaPrincipal h1 {
+    margin-top: 0;
+}
+
+.icono-menu {
+  height: 100px;
+  width: auto;
+  margin-right: 15px; 
+  vertical-align: middle;
+  border-radius: 30%;
+  object-fit: cover;
+}
+
+.menu-home a {
+    color: #18123e;
+    font-size: 2rem;
+    text-decoration: none;
+    margin: 1rem;
+    transition: 0.3s;
+}
+
+.menu-home a:hover {
+    color: #c15a00;
+    }
+
+
+section {
+    height: 100vh;
+    padding-top: 80px; 
+    padding-bottom: 30vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #18123e;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+#me { background: #dfffe3; }
+#habilidades { background: #fff3ae; }
+#contact { background: #dfffe3; }
+
+
+/* ==========================================================
+   CONFIGURACIÓN — Cambia solo esta variable para escalar todo
+   ========================================================== */
+:root {
+  --cube-size: 70px;   /* ← Cambia esto por el tamaño que quieras */
+}
+
+.listaHabilidades {
+  display: flex;
+  justify-content: center;
+  gap: 150px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.cube-container {
+  width: var(--cube-size);
+  height: var(--cube-size);
+  margin: 100px auto;
+  perspective: 800px;
+}
+
+.cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: rotateCube 8s infinite linear;
+}
+
+.face {
+  position: absolute;
+  width: var(--cube-size);
+  height: var(--cube-size);
+  backface-visibility: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #ffffff;
+  border: 2px solid #0002;
+  box-shadow: 0 0 20px #0003 inset;
+}
+
+.face img {
+  width: 95%;
+  height: 95%;
+  object-fit: contain;
+}
+
+.front  { transform: translateZ(calc(var(--cube-size) / 2)); }
+.back   { transform: rotateY(180deg) translateZ(calc(var(--cube-size) / 2)); }
+.right  { transform: rotateY(90deg)  translateZ(calc(var(--cube-size) / 2)); }
+.left   { transform: rotateY(-90deg) translateZ(calc(var(--cube-size) / 2)); }
+.top    { transform: rotateX(90deg)  translateZ(calc(var(--cube-size) / 2)); }
+.bottom { transform: rotateX(-90deg) translateZ(calc(var(--cube-size) / 2)); }
+
+@keyframes rotateCube {
+  0%   { transform: rotateX(0deg) rotateY(0deg); }
+  100% { transform: rotateX(360deg) rotateY(360deg); }
+}
